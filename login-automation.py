@@ -32,6 +32,8 @@ def setup_chrome_driver():
     chrome_options.add_argument("--disable-blink-features=AutomationControlled")
     chrome_options.add_experimental_option("excludeSwitches", ["enable-automation"])
     chrome_options.add_experimental_option('useAutomationExtension', False)
+    # Mantém o Chrome aberto mesmo após o script terminar
+    chrome_options.add_experimental_option("detach", True)
     
     try:
         driver = webdriver.Chrome(options=chrome_options)
