@@ -177,6 +177,14 @@ def main():
         else:
             print("\n✗ Falha no processo de login.")
             print("O navegador permanecerá aberto para verificação.")
+        
+        # Mantém o script em execução para evitar que o Chrome feche
+        print("\nPressione Ctrl+C para encerrar o script (o Chrome permanecerá aberto).")
+        try:
+            while True:
+                time.sleep(1)
+        except KeyboardInterrupt:
+            print("\n\nScript encerrado. O navegador permanecerá aberto.")
             
     except KeyboardInterrupt:
         print("\n\nProcesso interrompido pelo usuário.")
@@ -184,6 +192,12 @@ def main():
     except Exception as e:
         print(f"\nErro: {e}")
         print("O navegador permanecerá aberto.")
+        # Mantém o script em execução mesmo em caso de erro
+        try:
+            while True:
+                time.sleep(1)
+        except KeyboardInterrupt:
+            print("\n\nScript encerrado. O navegador permanecerá aberto.")
 
 
 if __name__ == "__main__":
